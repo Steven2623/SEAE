@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEAE - Sistema de Evaluación Económica</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ───────── HEADER ───────── -->
+    <header>
+
+        <h1>Sistema de Evaluación de Alternativas Económicas</h1>
+
+        <p>
+            VPN · CAE · TIR · Comparación de alternativas
+        </p>
+
+    </header>
+
+    <!-- ───────── CONTENIDO ───────── -->
+    <main>
+
+        <!-- ───────── VPN ───────── -->
+        <section class="card">
+
+            <h2>Calcular VPN</h2>
+
+            <label>Inversión inicial</label>
+            <input type="number"
+                   id="vpnInversion"
+                   placeholder="Ej: 10000">
+
+            <label>Tasa de descuento</label>
+            <input type="number"
+                   id="vpnTasa"
+                   step="0.01"
+                   placeholder="Ej: 0.10">
+
+            <label>Flujos de caja separados por coma</label>
+            <input type="text"
+                   id="vpnFlujos"
+                   placeholder="Ej: 3000,4000,5000">
+
+            <button onclick="calcularVPN()">
+                Calcular VPN
+            </button>
+
+        </section>
+
+        <!-- ───────── CAE ───────── -->
+        <section class="card">
+
+            <h2>Calcular CAE</h2>
+
+            <label>Inversión inicial</label>
+            <input type="number"
+                   id="caeInversion"
+                   placeholder="Ej: 12000">
+
+            <label>Valor de salvamento</label>
+            <input type="number"
+                   id="caeSalvamento"
+                   placeholder="Ej: 2000">
+
+            <label>TREMA</label>
+            <input type="number"
+                   id="caeTrema"
+                   step="0.01"
+                   placeholder="Ej: 0.12">
+
+            <label>Vida útil</label>
+            <input type="number"
+                   id="caeVida"
+                   placeholder="Ej: 5">
+
+            <label>Costos anuales</label>
+            <input type="number"
+                   id="caeCostos"
+                   placeholder="Ej: 1500">
+
+            <label>Ingresos anuales</label>
+            <input type="number"
+                   id="caeIngresos"
+                   placeholder="Ej: 5000">
+
+            <button onclick="calcularCAE()">
+                Calcular CAE
+            </button>
+
+        </section>
+
+        <!-- ───────── TIR ───────── -->
+        <section class="card">
+
+            <h2>Calcular TIR</h2>
+
+            <label>Inversión inicial</label>
+            <input type="number"
+                   id="tirInversion"
+                   placeholder="Ej: 10000">
+
+            <label>TREMA</label>
+            <input type="number"
+                   id="tirTrema"
+                   step="0.01"
+                   placeholder="Ej: 0.10">
+
+            <label>Flujos de caja separados por coma</label>
+            <input type="text"
+                   id="tirFlujos"
+                   placeholder="Ej: 3000,4000,5000">
+
+            <button onclick="calcularTIR()">
+                Calcular TIR
+            </button>
+
+        </section>
+
+        <!-- ───────── COMPARAR ───────── -->
+        <section class="card">
+
+            <h2>Comparar Alternativas por VPN</h2>
+
+            <h3>Alternativa A</h3>
+
+            <input type="number"
+                   id="compInvA"
+                   placeholder="Inversión A">
+
+            <input type="number"
+                   id="compTasaA"
+                   step="0.01"
+                   placeholder="Tasa A">
+
+            <input type="text"
+                   id="compFlujosA"
+                   placeholder="Flujos A: 3000,4000,5000">
+
+            <h3>Alternativa B</h3>
+
+            <input type="number"
+                   id="compInvB"
+                   placeholder="Inversión B">
+
+            <input type="number"
+                   id="compTasaB"
+                   step="0.01"
+                   placeholder="Tasa B">
+
+            <input type="text"
+                   id="compFlujosB"
+                   placeholder="Flujos B: 2500,4500,6000">
+
+            <button onclick="compararAlternativas()">
+                Comparar
+            </button>
+
+        </section>
+
+        <!-- ───────── RESULTADO ───────── -->
+        <section class="resultado">
+
+            <h2>Resultado del Ejercicio</h2>
+
+            <div id="resultado">
+
+                <div class="placeholder">
+
+                    Aquí aparecerá:
+
+                    <ul>
+                        <li>Fórmula utilizada</li>
+                        <li>Datos ingresados</li>
+                        <li>Procedimiento paso a paso</li>
+                        <li>Resultado final</li>
+                        <li>Conclusión</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- ───────── BOTÓN PDF ───────── -->
+            <button class="reporte"
+                    onclick="descargarReporte()">
+
+                Descargar Reporte PDF
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- ───────── SCRIPT ───────── -->
+    <script src="script.js"></script>
+
+</body>
+</html>
